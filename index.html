@@ -26,6 +26,8 @@
 
     body {
       margin: 0;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       padding: 18px 14px 36px;
       background:
         radial-gradient(circle at top, #faf6ec 0%, var(--bg) 60%, #ebe3d0 100%);
@@ -787,7 +789,7 @@
             <h3 class="menu-cat-title">🎁 명절 선물세트</h3>
             <div class="menu-grid">
               <button class="menu-item" type="button" data-item="설 명절 맞춤 세트" onclick="toggleItem(this)"><span>설 명절 맞춤</span><span class="chk">✓</span></button>
-              <button class="menu-item" type="button" data-item="젓갈 모둠 선물세트" onclick="toggleItem(this)"><span>젓갈 모둠 세트</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="젓갈 모둠 선물세트" onclick="toggleItem(this)"><span>젓갈 모둠</span><span class="chk">✓</span></button>
             </div>
           </div>
 
@@ -800,8 +802,8 @@
           />
 
           <div class="menu-actions">
-            <button class="btn-reset" type="button" onclick="resetItems()">선택 모두 지우기</button>
-            <button class="btn-order-sms" type="button" id="orderBtn" onclick="sendOrderSms()" disabled>원하시는 상품을 눌러 주세요</button>
+            <button class="btn-reset" type="button" onclick="resetItems()">모두 지우기</button>
+            <button class="btn-order-sms" type="button" id="orderBtn" onclick="sendOrderSms()" disabled>상품을 눌러 주세요</button>
           </div>
         </section>
 
@@ -817,7 +819,7 @@
 
         <section class="section">
           <h2 class="section-title">📍 오시는 길</h2>
-          <p class="info-text">김포시 대곶면 대명리 551-4 젓갈건어물시장 내</p>
+          <p class="info-text">김포시 대곶면 대명리 551-4<br />젓갈건어물시장 내</p>
           <a
             class="map-link"
             href="https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%EC%8B%9C%20%EB%8C%80%EA%B3%B6%EB%A9%B4%20%EB%8C%80%EB%AA%85%EB%A6%AC%20551-4"
@@ -941,7 +943,7 @@
         document.body.classList.add('has-sticky');
       } else {
         orderBtn.disabled = true;
-        orderBtn.textContent = '원하시는 상품을 눌러 주세요';
+        orderBtn.textContent = '상품을 눌러 주세요';
         if (stickyItems) stickyItems.textContent = '';
         stickyBar.classList.remove('show');
         document.body.classList.remove('has-sticky');
@@ -961,7 +963,7 @@
         if (new Date(year, month, d).getDay() === 4) thursdays.push(d);
       }
       const closed = [thursdays[0], thursdays[2], thursdays[4]].filter(Boolean);
-      el.textContent = `이번 달(${month + 1}월) 휴무일: ${closed.map((d) => `${d}일`).join(' · ')} (목)`;
+      el.innerHTML = `이번 달(${month + 1}월) 휴무일<br />${closed.map((d) => `${d}일`).join(' · ')} (목)`;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
