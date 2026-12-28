@@ -945,17 +945,26 @@
 
     function updateOrderUI() {
       const count = selectedItems.length;
+      const memo = ((document.getElementById('orderMemo') || {}).value || '').trim();
       const orderBtn = document.getElementById('orderBtn');
       const stickyBar = document.getElementById('stickyBar');
       const stickySmsBtn = document.getElementById('stickySmsBtn');
       const stickyItems = document.getElementById('stickyItems');
 
-      if (count > 0) {
+      if (count > 0 || memo.length > 0) {
         orderBtn.disabled = false;
-        orderBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>${count}개 상품 문자로 문의`;
-        stickySmsBtn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>${count}개 상품 문자 문의</span>`;
-        if (stickyItems) {
-          stickyItems.textContent = `선택 상품: ${getFormattedSelectedItems().join(', ')}`;
+        if (count > 0) {
+          orderBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>${count}개 상품 문자로 문의`;
+          stickySmsBtn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>${count}개 상품 문자 문의</span>`;
+          if (stickyItems) {
+            stickyItems.textContent = `선택 상품: ${getFormattedSelectedItems().join(', ')}`;
+          }
+        } else {
+          orderBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>요청 내용 문자로 보내기`;
+          stickySmsBtn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>요청 내용 문자 문의</span>`;
+          if (stickyItems) {
+            stickyItems.textContent = `요청 메모: ${memo}`;
+          }
         }
         stickyBar.classList.add('show');
         document.body.classList.add('has-sticky');
@@ -986,7 +995,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       renderMonthlyClosedDates();
-      ['etcJeotInput', 'etcDryInput'].forEach((id) => {
+      ['etcJeotInput', 'etcDryInput', 'orderMemo'].forEach((id) => {
         const inp = document.getElementById(id);
         if (inp) inp.addEventListener('input', updateOrderUI);
       });
@@ -1007,17 +1016,19 @@
     }
 
     function sendOrderSms() {
-      if (selectedItems.length === 0) {
-        showToast('원하시는 품목을 먼저 눌러 주세요!');
+      const memo = (document.getElementById('orderMemo').value || '').trim();
+      if (selectedItems.length === 0 && !memo) {
+        showToast('원하시는 품목이나 요청사항을 적어 주세요!');
         return;
       }
-      const memo = (document.getElementById('orderMemo').value || '').trim();
       const lines = [
         '안녕하세요, 대명항 유성호 3호 젓갈!',
-        '아래 품목 가격과 주문 문의드립니다.',
-        '',
-        `· 선택 품목: ${getFormattedSelectedItems().join(', ')}`
+        '아래 내용으로 가격과 주문 문의드립니다.',
+        ''
       ];
+      if (selectedItems.length > 0) {
+        lines.push(`· 선택 품목: ${getFormattedSelectedItems().join(', ')}`);
+      }
       if (memo) lines.push(`· 요청 메모: ${memo}`);
       const body = encodeURIComponent(lines.join('\n'));
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
