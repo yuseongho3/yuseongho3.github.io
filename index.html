@@ -801,16 +801,23 @@
             </div>
           </div>
 
-          <input
-            type="text"
-            class="memo-input"
-            id="orderMemo"
-            placeholder="추가 요청사항 (선택 · 예: 500g씩, 택배)"
-            maxlength="120"
-          />
+          <div style="margin-top:18px;padding-top:16px;border-top:1px dashed #d8cfb8;">
+            <div style="background:#f8f5ec;border:1px solid #e2dac6;border-radius:14px;padding:14px;">
+              <div style="font-size:16.5px;font-weight:800;color:#184231;margin-bottom:9px;">기타 주문 및 요청사항 <span style="font-size:13.5px;font-weight:600;color:#727874;">(선택)</span></div>
+              <textarea
+                class="memo-input"
+                id="orderMemo"
+                rows="2"
+                style="margin-top:0;width:100%;resize:none;min-height:66px;line-height:1.5;font-family:inherit;background:#ffffff;border:1px solid #d5cebd;border-radius:11px;padding:11px 13px;"
+                placeholder="예: 지난번 주문한 젓갈 보내주세요."
+                maxlength="160"
+              ></textarea>
+              <div style="font-size:13.5px;color:#6b6355;margin-top:7px;">목록에 없는 상품도 직접 적으실 수 있습니다.</div>
+            </div>
+          </div>
 
-          <div class="menu-actions">
-            <button class="btn-reset" type="button" onclick="resetItems()">모두 지우기</button>
+          <div class="menu-actions" style="margin-top:12px;">
+            <button class="btn-reset" type="button" onclick="resetItems()" style="white-space:nowrap;">모두 지우기</button>
             <button class="btn-order-sms" type="button" id="orderBtn" onclick="sendOrderSms()" disabled>상품을 눌러 주세요</button>
           </div>
         </section>
