@@ -303,7 +303,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 24px;
+      bottom: 86px;
       transform: translateX(-50%) translateY(20px);
       background: rgba(24, 66, 49, 0.96);
       color: #fff;
@@ -321,6 +321,198 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* Order Menu Board */
+    .menu-note {
+      margin: 4px 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f5efe0;
+      border: 1px solid #e3d5b1;
+      color: #4f4632;
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .menu-cat {
+      margin-top: 14px;
+    }
+
+    .menu-cat-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .menu-item {
+      appearance: none;
+      border: 1.5px solid #d9d0ba;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+
+    .menu-item:active {
+      transform: scale(0.98);
+    }
+
+    .menu-item .chk {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid #c6bca4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+      flex-shrink: 0;
+      background: #faf7f0;
+    }
+
+    .menu-item.selected {
+      background: #184231;
+      border-color: #184231;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(24, 66, 49, 0.18);
+    }
+
+    .menu-item.selected .chk {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #102d22;
+    }
+
+    .memo-input {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #d9d0ba;
+      background: #ffffff;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .memo-input:focus {
+      border-color: var(--green);
+    }
+
+    .menu-actions {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-reset {
+      appearance: none;
+      border: 1.5px solid #d3c9b2;
+      background: #f8f4ea;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-order-sms {
+      appearance: none;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 12px rgba(24, 66, 49, 0.22);
+    }
+
+    .btn-order-sms:disabled {
+      background: #a5b2ab;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 253, 248, 0.96);
+      border-top: 1.5px solid #dfd3b5;
+      box-shadow: 0 -8px 24px rgba(16, 45, 34, 0.14);
+      display: none;
+      z-index: 900;
+    }
+
+    .sticky-bar.show {
+      display: block;
+    }
+
+    .sticky-inner {
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-count {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .sticky-btn {
+      flex: 1;
+      appearance: none;
+      border: none;
+      background: var(--green);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    body.has-sticky {
+      padding-bottom: 92px;
     }
   </style>
 </head>
@@ -356,6 +548,71 @@
           <button class="btn btn-outline" type="button" onclick="shareCard()">🔗 명함 공유</button>
         </div>
 
+        <section class="section" id="menu">
+          <h2 class="section-title">🧺 간편 주문 메뉴판</h2>
+          <div class="menu-note">
+            원하시는 품목을 <b>톡톡 눌러 선택</b>하시면 아래 <b>[문자로 주문·가격 문의]</b> 버튼으로 편하게 보내실 수 있어요.<br />
+            ※ 가격은 시세·용량에 따라 달라져 전화·문자로 정확히 안내해 드립니다.
+          </div>
+
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">🫙 젓갈류</h3>
+            <div class="menu-grid">
+              <button class="menu-item" type="button" data-item="낙지젓" onclick="toggleItem(this)"><span>낙지젓</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="오징어젓" onclick="toggleItem(this)"><span>오징어젓</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="명란젓" onclick="toggleItem(this)"><span>명란젓</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="창란젓" onclick="toggleItem(this)"><span>창란젓</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="어리굴젓" onclick="toggleItem(this)"><span>어리굴젓</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="갈치속젓" onclick="toggleItem(this)"><span>갈치속젓</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="조개젓" onclick="toggleItem(this)"><span>조개젓</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="씨앗젓갈" onclick="toggleItem(this)"><span>씨앗젓갈</span><span class="chk">✓</span></button>
+            </div>
+          </div>
+
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">🦐 새우젓류</h3>
+            <div class="menu-grid">
+              <button class="menu-item" type="button" data-item="육젓" onclick="toggleItem(this)"><span>육젓</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="오젓" onclick="toggleItem(this)"><span>오젓</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="추젓" onclick="toggleItem(this)"><span>추젓</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="자하젓" onclick="toggleItem(this)"><span>자하젓</span><span class="chk">✓</span></button>
+            </div>
+          </div>
+
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">🐟 건어물류</h3>
+            <div class="menu-grid">
+              <button class="menu-item" type="button" data-item="국물용 멸치" onclick="toggleItem(this)"><span>국물용 멸치</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="볶음용 멸치" onclick="toggleItem(this)"><span>볶음용 멸치</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="황태채" onclick="toggleItem(this)"><span>황태채</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="건오징어" onclick="toggleItem(this)"><span>건오징어</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="다시마 · 김" onclick="toggleItem(this)"><span>다시마 · 김</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="기타 건어물 문의" onclick="toggleItem(this)"><span>기타 건어물</span><span class="chk">✓</span></button>
+            </div>
+          </div>
+
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">🎁 명절 선물세트</h3>
+            <div class="menu-grid">
+              <button class="menu-item" type="button" data-item="설 명절 맞춤 세트" onclick="toggleItem(this)"><span>설 명절 맞춤</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="젓갈 모둠 선물세트" onclick="toggleItem(this)"><span>젓갈 모둠 세트</span><span class="chk">✓</span></button>
+            </div>
+          </div>
+
+          <input
+            type="text"
+            class="memo-input"
+            id="orderMemo"
+            placeholder="원하시는 용량·수량이나 메모 (예: 500g씩, 택배)"
+            maxlength="120"
+          />
+
+          <div class="menu-actions">
+            <button class="btn-reset" type="button" onclick="resetItems()">초기화</button>
+            <button class="btn-order-sms" type="button" id="orderBtn" onclick="sendOrderSms()" disabled>품목을 먼저 골라 주세요</button>
+          </div>
+        </section>
+
         <section class="section">
           <h2 class="section-title">🏦 계좌이체 안내</h2>
           <div class="bank-box">
@@ -389,9 +646,79 @@
     <footer class="footer">대명항 유성호 3호 젓갈 · 모바일 명함</footer>
   </div>
 
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner">
+      <div class="sticky-count" id="stickyCount">0개 선택</div>
+      <button class="sticky-btn" type="button" onclick="sendOrderSms()">💬 문자로 주문 · 가격 문의</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const selectedItems = [];
+
+    function toggleItem(btn) {
+      const name = btn.getAttribute('data-item');
+      const idx = selectedItems.indexOf(name);
+      if (idx === -1) {
+        selectedItems.push(name);
+        btn.classList.add('selected');
+      } else {
+        selectedItems.splice(idx, 1);
+        btn.classList.remove('selected');
+      }
+      updateOrderUI();
+    }
+
+    function resetItems() {
+      selectedItems.length = 0;
+      document.querySelectorAll('.menu-item.selected').forEach((el) => el.classList.remove('selected'));
+      const memo = document.getElementById('orderMemo');
+      if (memo) memo.value = '';
+      updateOrderUI();
+      showToast('선택을 초기화했어요.');
+    }
+
+    function updateOrderUI() {
+      const count = selectedItems.length;
+      const orderBtn = document.getElementById('orderBtn');
+      const stickyBar = document.getElementById('stickyBar');
+      const stickyCount = document.getElementById('stickyCount');
+
+      if (count > 0) {
+        orderBtn.disabled = false;
+        orderBtn.textContent = `💬 ${count}개 품목 문자로 문의`;
+        stickyCount.textContent = `${count}개 선택`;
+        stickyBar.classList.add('show');
+        document.body.classList.add('has-sticky');
+      } else {
+        orderBtn.disabled = true;
+        orderBtn.textContent = '품목을 먼저 골라 주세요';
+        stickyBar.classList.remove('show');
+        document.body.classList.remove('has-sticky');
+      }
+    }
+
+    function sendOrderSms() {
+      if (selectedItems.length === 0) {
+        showToast('원하시는 품목을 먼저 눌러 주세요!');
+        return;
+      }
+      const memo = (document.getElementById('orderMemo').value || '').trim();
+      const lines = [
+        '안녕하세요, 대명항 유성호 3호 젓갈!',
+        '아래 품목 가격과 주문 문의드립니다.',
+        '',
+        `· 선택 품목: ${selectedItems.join(', ')}`
+      ];
+      if (memo) lines.push(`· 요청 메모: ${memo}`);
+      const body = encodeURIComponent(lines.join('\n'));
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const sep = isIOS ? '&' : '?';
+      window.location.href = `sms:01066801338${sep}body=${body}`;
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
