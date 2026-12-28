@@ -753,8 +753,19 @@
               <button class="menu-item" type="button" data-item="볶음용 멸치" onclick="toggleItem(this)"><span>볶음용 멸치</span><span class="chk">✓</span></button>
               <button class="menu-item" type="button" data-item="황태채" onclick="toggleItem(this)"><span>황태채</span><span class="chk">✓</span></button>
               <button class="menu-item" type="button" data-item="건오징어" onclick="toggleItem(this)"><span>건오징어</span><span class="chk">✓</span></button>
-              <button class="menu-item" type="button" data-item="다시마 · 김" onclick="toggleItem(this)"><span>다시마 · 김</span><span class="chk">✓</span></button>
-              <button class="menu-item" type="button" data-item="기타 건어물 문의" onclick="toggleItem(this)"><span>기타 건어물</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="다시마" onclick="toggleItem(this)"><span>다시마</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="김" onclick="toggleItem(this)"><span>김</span><span class="chk">✓</span></button>
+              <button class="menu-item" type="button" data-item="기타 건어물 문의" style="grid-column: span 2;" onclick="toggleItem(this)"><span>기타 건어물 (눌러서 직접 적기)</span><span class="chk">✓</span></button>
+            </div>
+            <div class="etc-box" id="etcDryBox">
+              <label class="etc-label" for="etcDryInput">찾으시는 건어물 이름을 적어 주세요</label>
+              <input
+                type="text"
+                class="etc-input"
+                id="etcDryInput"
+                placeholder="예: 쥐포, 노가리, 진미채"
+                maxlength="80"
+              />
             </div>
           </div>
 
@@ -848,12 +859,19 @@
           const etcInput = document.getElementById('etcJeotInput');
           etcBox.classList.add('show');
           setTimeout(() => etcInput.focus(), 80);
+        } else if (name === '기타 건어물 문의') {
+          const etcDryBox = document.getElementById('etcDryBox');
+          const etcDryInput = document.getElementById('etcDryInput');
+          etcDryBox.classList.add('show');
+          setTimeout(() => etcDryInput.focus(), 80);
         }
       } else {
         selectedItems.splice(idx, 1);
         btn.classList.remove('selected');
         if (name === '기타 젓갈 문의') {
           document.getElementById('etcJeotBox').classList.remove('show');
+        } else if (name === '기타 건어물 문의') {
+          document.getElementById('etcDryBox').classList.remove('show');
         }
       }
       updateOrderUI();
@@ -861,9 +879,13 @@
 
     function getFormattedSelectedItems() {
       const etcVal = ((document.getElementById('etcJeotInput') || {}).value || '').trim();
+      const etcDryVal = ((document.getElementById('etcDryInput') || {}).value || '').trim();
       return selectedItems.map((item) => {
         if (item === '기타 젓갈 문의' && etcVal) {
           return `기타 젓갈(${etcVal})`;
+        }
+        if (item === '기타 건어물 문의' && etcDryVal) {
+          return `기타 건어물(${etcDryVal})`;
         }
         return item;
       });
@@ -878,6 +900,10 @@
       if (etcInput) etcInput.value = '';
       const etcBox = document.getElementById('etcJeotBox');
       if (etcBox) etcBox.classList.remove('show');
+      const etcDryInput = document.getElementById('etcDryInput');
+      if (etcDryInput) etcDryInput.value = '';
+      const etcDryBox = document.getElementById('etcDryBox');
+      if (etcDryBox) etcDryBox.classList.remove('show');
       updateOrderUI();
       showToast('선택을 초기화했어요.');
     }
