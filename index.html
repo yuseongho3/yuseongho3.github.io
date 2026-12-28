@@ -483,9 +483,21 @@
 
     .sticky-hint {
       max-width: 460px;
-      margin: 0 auto 7px;
+      margin: 0 auto 3px;
       text-align: center;
       font-size: 14px;
+    }
+
+    .sticky-items {
+      max-width: 460px;
+      margin: 0 auto 8px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       font-weight: 700;
       color: var(--green);
       letter-spacing: -0.2px;
@@ -701,7 +713,7 @@
 
         <div class="btn-grid">
           <a class="btn btn-outline" href="./yuseongho.vcf" download="유성호3호젓갈.vcf">📇 연락처 저장</a>
-          <button class="btn btn-outline" type="button" onclick="shareCard()">🔗 명함 공유</button>
+          <button class="btn btn-outline" type="button" onclick="shareCard()">🔗 지인에게 가게 소개하기</button>
         </div>
 
         <section class="section" id="menu">
@@ -781,18 +793,18 @@
             type="text"
             class="memo-input"
             id="orderMemo"
-            placeholder="원하시는 용량·수량이나 메모 (예: 500g씩, 택배)"
+            placeholder="추가 요청사항 (선택 · 예: 500g씩, 택배)"
             maxlength="120"
           />
 
           <div class="menu-actions">
-            <button class="btn-reset" type="button" onclick="resetItems()">초기화</button>
-            <button class="btn-order-sms" type="button" id="orderBtn" onclick="sendOrderSms()" disabled>품목을 먼저 골라 주세요</button>
+            <button class="btn-reset" type="button" onclick="resetItems()">선택 모두 지우기</button>
+            <button class="btn-order-sms" type="button" id="orderBtn" onclick="sendOrderSms()" disabled>원하시는 상품을 눌러 주세요</button>
           </div>
         </section>
 
         <section class="section">
-          <h2 class="section-title">🏦 계좌이체 안내</h2>
+          <h2 class="section-title">🏦 입금 계좌 안내</h2>
           <div class="bank-box">
             <div class="bank-name">신한은행</div>
             <div class="bank-num" id="acct">110-090-363048</div>
@@ -814,9 +826,9 @@
 
         <section class="section">
           <h2 class="section-title">🕒 영업시간</h2>
-          <p class="info-text">평일 08:30 – 18:00</p>
-          <p class="info-text" style="margin-top: 3px;">주말 08:00 – 18:30</p>
-          <div class="closed-note">휴무: 매월 첫째 · 셋째 · 다섯째 목요일</div>
+          <p class="info-text">평일 오전 8시 30분 – 오후 6시</p>
+          <p class="info-text" style="margin-top: 3px;">주말 오전 8시 – 오후 6시 30분</p>
+          <div class="closed-note">휴무: 매월 첫째 · 셋째 · 다섯째 목요일<div id="monthlyClosedDates" style="margin-top: 4px; font-weight: 800;"></div></div>
         </section>
       </div>
     </main>
@@ -826,6 +838,7 @@
 
   <div class="sticky-bar" id="stickyBar">
     <div class="sticky-hint">✓ 고른 품목이 문자로 자동 입력돼요</div>
+    <div class="sticky-items" id="stickyItems"></div>
     <div class="sticky-inner">
       <button class="sticky-call" type="button" onclick="openCallModal()">📞 전화</button>
       <button class="sticky-btn" id="stickySmsBtn" type="button" onclick="sendOrderSms()">💬 고른 0개 문자로 보내기</button>
@@ -905,7 +918,7 @@
       const etcDryBox = document.getElementById('etcDryBox');
       if (etcDryBox) etcDryBox.classList.remove('show');
       updateOrderUI();
-      showToast('선택을 초기화했어요.');
+      showToast('선택을 모두 지웠어요.');
     }
 
     function updateOrderUI() {
@@ -913,20 +926,49 @@
       const orderBtn = document.getElementById('orderBtn');
       const stickyBar = document.getElementById('stickyBar');
       const stickySmsBtn = document.getElementById('stickySmsBtn');
+      const stickyItems = document.getElementById('stickyItems');
 
       if (count > 0) {
         orderBtn.disabled = false;
-        orderBtn.textContent = `💬 ${count}개 품목 문자로 문의`;
+        orderBtn.textContent = `💬 ${count}개 상품 문자로 문의`;
         stickySmsBtn.textContent = `💬 고른 ${count}개 문자로 보내기`;
+        if (stickyItems) {
+          stickyItems.textContent = `고른 상품: ${getFormattedSelectedItems().join(', ')}`;
+        }
         stickyBar.classList.add('show');
         document.body.classList.add('has-sticky');
       } else {
         orderBtn.disabled = true;
-        orderBtn.textContent = '품목을 먼저 골라 주세요';
+        orderBtn.textContent = '원하시는 상품을 눌러 주세요';
+        if (stickyItems) stickyItems.textContent = '';
         stickyBar.classList.remove('show');
         document.body.classList.remove('has-sticky');
       }
     }
+
+    function renderMonthlyClosedDates() {
+      const el = document.getElementById('monthlyClosedDates');
+      if (!el) return;
+      const now = new Date();
+      const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+      const year = kst.getFullYear();
+      const month = kst.getMonth();
+      const thursdays = [];
+      const lastDay = new Date(year, month + 1, 0).getDate();
+      for (let d = 1; d <= lastDay; d++) {
+        if (new Date(year, month, d).getDay() === 4) thursdays.push(d);
+      }
+      const closed = [thursdays[0], thursdays[2], thursdays[4]].filter(Boolean);
+      el.textContent = `이번 달(${month + 1}월) 휴무일: ${closed.map((d) => `${d}일`).join(' · ')} (목)`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMonthlyClosedDates();
+      ['etcJeotInput', 'etcDryInput'].forEach((id) => {
+        const inp = document.getElementById(id);
+        if (inp) inp.addEventListener('input', updateOrderUI);
+      });
+    });
 
     function openCallModal() {
       const box = document.getElementById('callModalItems');
