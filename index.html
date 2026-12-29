@@ -734,19 +734,6 @@
             <div style="font-size:13.5px;color:#6b6355;margin-top:4px;white-space:nowrap;">가격과 용량은 전화·문자로 안내해 드립니다.</div>
           </div>
 
-          <button
-            type="button"
-            onclick="sendReorderSms()"
-            style="display:flex;align-items:center;gap:12px;width:100%;margin-top:11px;padding:14px 15px;background:#ffffff;border:1.5px solid #d7cbb2;border-radius:14px;text-align:left;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(24,66,49,0.05);"
-          >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/><polyline points="9.5 16.5 11.2 18.2 15 14.5" stroke-width="2.1"/></svg>
-            <span style="flex:1;min-width:0;">
-              <span style="display:block;font-size:16.5px;font-weight:800;color:#184231;line-height:1.3;">지난번 주문처럼 보내주세요</span>
-              <span style="display:block;font-size:13.5px;color:#5e5a52;margin-top:2px;line-height:1.35;">상품을 다시 고르지 않고 문자로 문의하기</span>
-            </span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d726f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-
           <div class="menu-cat">
             <h3 class="menu-cat-title" style="display:flex;align-items:center;gap:8px;"><span aria-hidden="true" style="display:inline-block;width:4px;height:17px;border-radius:2px;background:#184231;flex-shrink:0;"></span><span>젓갈류</span></h3>
             <div class="menu-grid">
@@ -887,7 +874,6 @@
     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
       <div class="sticky-items" id="stickyItems" style="color:#1f2622;font-weight:800;margin-bottom:0;text-align:left;flex:1;min-width:0;"></div>
       <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-        <button type="button" onclick="copyOrderText()" style="white-space:nowrap;background:#fff4d6;color:#5a4300;border:1px solid #e2c97a;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;">복사</button>
         <button type="button" onclick="resetItems()" style="white-space:nowrap;background:#f4efe3;color:#5c5548;border:1px solid #d5cebd;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;">모두 지우기</button>
       </div>
     </div>
@@ -1039,18 +1025,6 @@
       }
     }
 
-    function sendReorderSms() {
-      const msg = [
-        '안녕하세요, 대명항 유성호 3호 젓갈!',
-        '지난번 주문처럼 보내주세요.',
-        '금액과 배송비 안내 부탁드립니다.'
-      ].join('\n');
-      const body = encodeURIComponent(msg);
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      const sep = isIOS ? '&' : '?';
-      window.location.href = `sms:01066801338${sep}body=${body}`;
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       renderMonthlyClosedDates();
       ['etcJeotInput', 'etcDryInput', 'orderMemo'].forEach((id) => {
@@ -1088,15 +1062,6 @@
       }
       if (memo) lines.push(`· 요청 메모: ${memo}`);
       return lines.join('\n');
-    }
-
-    function copyOrderText() {
-      const msg = buildOrderMessage();
-      if (!msg) {
-        showToast('원하시는 품목이나 요청사항을 적어 주세요!');
-        return;
-      }
-      copyText(msg, '복사됐어요! 카톡에 붙여넣기 하세요');
     }
 
     function sendOrderSms() {
