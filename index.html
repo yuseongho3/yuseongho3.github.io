@@ -734,7 +734,27 @@
             <div style="font-size:13.5px;color:#6b6355;margin-top:4px;white-space:nowrap;">가격과 용량은 전화·문자로 안내해 드립니다.</div>
           </div>
 
-          <div class="menu-cat">
+          <button
+            type="button"
+            onclick="sendReorderSms()"
+            style="display:flex;align-items:center;gap:12px;width:100%;margin-top:11px;padding:14px 15px;background:#ffffff;border:1.5px solid #d7cbb2;border-radius:14px;text-align:left;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(24,66,49,0.05);"
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/><polyline points="9.5 16.5 11.2 18.2 15 14.5" stroke-width="2.1"/></svg>
+            <span style="flex:1;min-width:0;">
+              <span style="display:block;font-size:16.5px;font-weight:800;color:#184231;line-height:1.3;">지난번 주문처럼 보내주세요</span>
+              <span style="display:block;font-size:13.5px;color:#5e5a52;margin-top:2px;line-height:1.35;">상품을 다시 고르지 않고 문자로 문의하기</span>
+            </span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d726f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:11px;padding:8px;background:#f5f1e6;border:1px solid #e2dac6;border-radius:14px;">
+            <button type="button" onclick="scrollToCat('cat-jeot')" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 4px;background:#ffffff;border:1px solid #ddd4c0;border-radius:10px;cursor:pointer;font-family:inherit;color:#184231;font-size:13px;font-weight:800;white-space:nowrap;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6.5h7"/><path d="M9.5 4h5v2.5h-5z"/><path d="M8.5 6.5C5.8 9.2 5 12.6 5.6 15.8c.5 2.7 2.2 4.4 4.2 4.8.7.1 3.7.1 4.4 0 2-.4 3.7-2.1 4.2-4.8.6-3.2-.2-6.6-2.9-9.3"/><path d="M7.8 11.5c1.3.7 2.7 1 4.2 1s2.9-.3 4.2-1"/></svg><span>젓갈</span></button>
+            <button type="button" onclick="scrollToCat('cat-saeu')" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 4px;background:#ffffff;border:1px solid #ddd4c0;border-radius:10px;cursor:pointer;font-family:inherit;color:#184231;font-size:13px;font-weight:800;white-space:nowrap;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2.5-4 6.2-6 10.5-6 3.2 0 5.8 1.4 7.5 3.8"/><path d="M3 12c2.5 4 6.2 6 10.5 6 3.2 0 5.8-1.4 7.5-3.8"/><path d="M18.5 9.8v4.4"/><path d="M7 10.6c1 .4 1.6 1.4 1.6 2.4S8 15 7 15.4"/><circle cx="17.2" cy="11.2" r="0.6" fill="#184231"/><path d="M21 9.8l-1.6-2"/><path d="M21 14.2l-1.6 2"/></svg><span>새우젓</span></button>
+            <button type="button" onclick="scrollToCat('cat-dry')" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 4px;background:#ffffff;border:1px solid #ddd4c0;border-radius:10px;cursor:pointer;font-family:inherit;color:#184231;font-size:13px;font-weight:800;white-space:nowrap;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c2.4-3.8 6.4-5.5 10.5-4.2 1.6.5 2.8 1.6 3.5 4.2-.7 2.6-1.9 3.7-3.5 4.2-4.1 1.3-8.1-.4-10.5-4.2z"/><path d="M6.5 12L3 8.8v6.4L6.5 12z"/><circle cx="15.8" cy="11.1" r="0.8" fill="#184231"/></svg><span>건어물</span></button>
+            <button type="button" onclick="scrollToCat('cat-gift')" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 4px;background:#ffffff;border:1px solid #ddd4c0;border-radius:10px;cursor:pointer;font-family:inherit;color:#184231;font-size:13px;font-weight:800;white-space:nowrap;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7z"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M12 8H8.6a2.3 2.3 0 1 1 0-4.6C11 3.4 12 8 12 8z"/><path d="M12 8h3.4a2.3 2.3 0 1 0 0-4.6C13 3.4 12 8 12 8z"/></svg><span>선물세트</span></button>
+          </div>
+
+          <div class="menu-cat" id="cat-jeot" style="scroll-margin-top:14px;">
             <h3 class="menu-cat-title" style="display:flex;align-items:center;gap:6px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M8.5 6.5h7"/><path d="M9.5 4h5v2.5h-5z"/><path d="M8.5 6.5C5.8 9.2 5 12.6 5.6 15.8c.5 2.7 2.2 4.4 4.2 4.8.7.1 3.7.1 4.4 0 2-.4 3.7-2.1 4.2-4.8.6-3.2-.2-6.6-2.9-9.3"/><path d="M7.8 11.5c1.3.7 2.7 1 4.2 1s2.9-.3 4.2-1"/></svg><span>젓갈류</span></h3>
             <div class="menu-grid">
               <button class="menu-item" type="button" data-item="낙지젓" onclick="toggleItem(this)"><span>낙지젓</span><span class="chk">✓</span></button>
@@ -759,7 +779,7 @@
             </div>
           </div>
 
-          <div class="menu-cat">
+          <div class="menu-cat" id="cat-saeu" style="scroll-margin-top:14px;">
             <h3 class="menu-cat-title" style="display:flex;align-items:center;gap:6px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M3 12c2.5-4 6.2-6 10.5-6 3.2 0 5.8 1.4 7.5 3.8"/><path d="M3 12c2.5 4 6.2 6 10.5 6 3.2 0 5.8-1.4 7.5-3.8"/><path d="M18.5 9.8v4.4"/><path d="M7 10.6c1 .4 1.6 1.4 1.6 2.4S8 15 7 15.4"/><circle cx="17.2" cy="11.2" r="0.6" fill="#184231"/><path d="M21 9.8l-1.6-2"/><path d="M21 14.2l-1.6 2"/></svg><span>새우젓류</span></h3>
             <div class="menu-grid">
               <button class="menu-item" type="button" data-item="육젓" onclick="toggleItem(this)"><span>육젓</span><span class="chk">✓</span></button>
@@ -769,7 +789,7 @@
             </div>
           </div>
 
-          <div class="menu-cat">
+          <div class="menu-cat" id="cat-dry" style="scroll-margin-top:14px;">
             <h3 class="menu-cat-title" style="display:flex;align-items:center;gap:6px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M6.5 12c2.4-3.8 6.4-5.5 10.5-4.2 1.6.5 2.8 1.6 3.5 4.2-.7 2.6-1.9 3.7-3.5 4.2-4.1 1.3-8.1-.4-10.5-4.2z"/><path d="M6.5 12L3 8.8v6.4L6.5 12z"/><circle cx="15.8" cy="11.1" r="0.8" fill="#184231"/></svg><span>건어물류</span></h3>
             <div class="menu-grid">
               <button class="menu-item" type="button" data-item="국물용 멸치" onclick="toggleItem(this)"><span>국물용 멸치</span><span class="chk">✓</span></button>
@@ -792,7 +812,7 @@
             </div>
           </div>
 
-          <div class="menu-cat">
+          <div class="menu-cat" id="cat-gift" style="scroll-margin-top:14px;">
             <h3 class="menu-cat-title" style="display:flex;align-items:center;gap:6px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7z"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M12 8H8.6a2.3 2.3 0 1 1 0-4.6C11 3.4 12 8 12 8z"/><path d="M12 8h3.4a2.3 2.3 0 1 0 0-4.6C13 3.4 12 8 12 8z"/></svg><span>선물세트</span></h3>
             <div class="menu-grid">
               <button class="menu-item" type="button" data-item="보리굴비 선물세트" onclick="toggleItem(this)"><span>보리굴비</span><span class="chk">✓</span></button>
@@ -831,6 +851,7 @@
             <div class="bank-num" id="acct">110-090-363048</div>
             <div class="bank-holder">예금주 : 박상순</div>
             <button class="btn-copy" type="button" onclick="copyAccount()">계좌번호 복사하기</button>
+            <p style="margin-top:10px;font-size:13.5px;color:#6c5c43;line-height:1.45;font-weight:600;">주문 금액과 배송비를 안내받으신 후 입금해 주세요.</p>
           </div>
         </section>
 
@@ -857,6 +878,7 @@
 
         <section class="section">
           <h2 class="section-title">🕒 영업시간</h2>
+          <div id="todayOpenBadge" style="margin-bottom:9px;"></div>
           <p class="info-text">평일 오전 8시 30분 – 오후 6시</p>
           <p class="info-text" style="margin-top: 3px;">주말 오전 8시 – 오후 6시 30분</p>
           <div class="closed-note"><div id="monthlyClosedDates" style="font-weight: 800; line-height: 1.4; white-space: nowrap; text-align: center;">매월 첫째 · 셋째 · 다섯째 목요일 휴무</div></div>
@@ -1013,6 +1035,32 @@
       }
       const closed = [thursdays[0], thursdays[2], thursdays[4]].filter(Boolean);
       el.textContent = `${month + 1}월 휴무: ${closed.map((d) => d).join(' · ')}일 (목)`;
+
+      const badge = document.getElementById('todayOpenBadge');
+      if (badge) {
+        const todayDate = kst.getDate();
+        const isClosedToday = closed.includes(todayDate);
+        badge.innerHTML = isClosedToday
+          ? '<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#fdeceb;color:#a93226;border:1px solid #f0b9b4;font-size:13.5px;font-weight:800;">● 오늘은 휴무일입니다</span>'
+          : '<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#e8f3ee;color:#184231;border:1px solid #b9d7c9;font-size:13.5px;font-weight:800;">● 오늘 영업합니다</span>';
+      }
+    }
+
+    function scrollToCat(id) {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function sendReorderSms() {
+      const msg = [
+        '안녕하세요, 대명항 유성호 3호 젓갈!',
+        '지난번 주문처럼 보내주세요.',
+        '금액과 배송비 안내 부탁드립니다.'
+      ].join('\n');
+      const body = encodeURIComponent(msg);
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const sep = isIOS ? '&' : '?';
+      window.location.href = `sms:01066801338${sep}body=${body}`;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
