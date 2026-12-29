@@ -390,7 +390,7 @@
       width: 22px;
       height: 22px;
       border-radius: 6px;
-      border: 1.5px solid #c6bca4;
+      border: 2px solid #7d8b82;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -398,7 +398,7 @@
       font-weight: 800;
       color: transparent;
       flex-shrink: 0;
-      background: #faf7f0;
+      background: #ffffff;
     }
 
     .menu-item.selected {
@@ -725,17 +725,16 @@
         </div>
 
         <section class="section" id="menu">
-          <h2 class="section-title">📋 간편 주문 메뉴판</h2>
-          <div class="menu-note" style="background:#f3efe4;border:1px solid #dfd7c4;border-radius:14px;padding:15px 16px;line-height:1.65;">
-            <div style="font-size:17.5px;font-weight:800;color:#184231;margin-bottom:6px;">주문 방법</div>
-            <div style="font-size:15.5px;color:#2c3530;">① 원하시는 상품을 눌러 주세요.</div>
+          <h2 class="section-title" style="display:flex;align-items:center;gap:7px;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4.5h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v.5a1 1 0 0 0 1 1z" fill="#fffdf8"/><line x1="8.5" y1="10" x2="15.5" y2="10"/><line x1="8.5" y1="13.8" x2="15.5" y2="13.8"/><line x1="8.5" y1="17.5" x2="13" y2="17.5"/></svg><span>간편 주문 메뉴판</span></h2>
+          <div class="menu-note" style="background:#f3efe4;border:1px solid #dfd7c4;border-radius:14px;padding:14px 16px;line-height:1.6;">
+            <div style="font-size:17px;font-weight:800;color:#184231;margin-bottom:5px;">주문 방법</div>
+            <div style="font-size:15.5px;color:#2c3530;">① 원하시는 상품을 눌러 주세요. <span style="font-weight:700;color:#184231;">(여러 개 가능)</span></div>
             <div style="font-size:15.5px;color:#2c3530;">② 아래 문자 보내기 버튼을 눌러 주세요.</div>
-            <div style="font-size:15.5px;font-weight:800;color:#184231;margin-top:4px;">여러 상품을 한 번에 고르실 수 있어요.</div>
-            <div style="font-size:14px;color:#6b6355;margin-top:3px;">가격과 용량은 전화 또는 문자로 안내해 드립니다.</div>
+            <div style="font-size:13.5px;color:#6b6355;margin-top:5px;">가격·용량은 전화나 문자로 안내해 드립니다.</div>
           </div>
 
           <div class="menu-cat">
-            <h3 class="menu-cat-title" style="display:flex;align-items:center;gap:6px;"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;"><ellipse cx="12" cy="5.5" rx="5.2" ry="1.8" fill="#5d321c"/><path d="M7.2 5.5c0-.9 2.1-1.6 4.8-1.6s4.8.7 4.8 1.6v1.2H7.2V5.5z" fill="#7c4527"/><rect x="10.4" y="2.6" width="3.2" height="1.6" rx="0.8" fill="#4a2614"/><path d="M7.6 7.1h8.8c2.1 2.2 3.4 4.8 3.1 8.1-.3 3.2-2.2 5.7-4.8 6.4-.8.2-4.6.2-5.4 0-2.6-.7-4.5-3.2-4.8-6.4-.3-3.3 1-5.9 3.1-8.1z" fill="#6f3a1f"/><path d="M7.6 7.1h8.8c.4.4.8.9 1.1 1.4H6.5c.3-.5.7-1 1.1-1.4z" fill="#4e2713"/><path d="M8.6 10.6c-.9 2-1 4.4-.5 6.4" stroke="#b37c55" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.72"/><ellipse cx="12" cy="21.4" rx="5" ry="0.9" fill="#4a2614" opacity="0.35"/></svg><span>젓갈류</span></h3>
+            <h3 class="menu-cat-title" style="display:flex;align-items:center;gap:6px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M8.5 6.5h7"/><path d="M9.5 4h5v2.5h-5z"/><path d="M8.5 6.5C5.8 9.2 5 12.6 5.6 15.8c.5 2.7 2.2 4.4 4.2 4.8.7.1 3.7.1 4.4 0 2-.4 3.7-2.1 4.2-4.8.6-3.2-.2-6.6-2.9-9.3"/><path d="M7.8 11.5c1.3.7 2.7 1 4.2 1s2.9-.3 4.2-1"/></svg><span>젓갈류</span></h3>
             <div class="menu-grid">
               <button class="menu-item" type="button" data-item="낙지젓" onclick="toggleItem(this)"><span>낙지젓</span><span class="chk">✓</span></button>
               <button class="menu-item" type="button" data-item="오징어젓" onclick="toggleItem(this)"><span>오징어젓</span><span class="chk">✓</span></button>
@@ -760,7 +759,7 @@
           </div>
 
           <div class="menu-cat">
-            <h3 class="menu-cat-title">🦐 새우젓류</h3>
+            <h3 class="menu-cat-title" style="display:flex;align-items:center;gap:6px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M3 12c2.5-4 6.2-6 10.5-6 3.2 0 5.8 1.4 7.5 3.8"/><path d="M3 12c2.5 4 6.2 6 10.5 6 3.2 0 5.8-1.4 7.5-3.8"/><path d="M18.5 9.8v4.4"/><path d="M7 10.6c1 .4 1.6 1.4 1.6 2.4S8 15 7 15.4"/><circle cx="17.2" cy="11.2" r="0.6" fill="#184231"/><path d="M21 9.8l-1.6-2"/><path d="M21 14.2l-1.6 2"/></svg><span>새우젓류</span></h3>
             <div class="menu-grid">
               <button class="menu-item" type="button" data-item="육젓" onclick="toggleItem(this)"><span>육젓</span><span class="chk">✓</span></button>
               <button class="menu-item" type="button" data-item="오젓" onclick="toggleItem(this)"><span>오젓</span><span class="chk">✓</span></button>
@@ -770,7 +769,7 @@
           </div>
 
           <div class="menu-cat">
-            <h3 class="menu-cat-title">🐟 건어물류</h3>
+            <h3 class="menu-cat-title" style="display:flex;align-items:center;gap:6px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M6.5 12c2.4-3.8 6.4-5.5 10.5-4.2 1.6.5 2.8 1.6 3.5 4.2-.7 2.6-1.9 3.7-3.5 4.2-4.1 1.3-8.1-.4-10.5-4.2z"/><path d="M6.5 12L3 8.8v6.4L6.5 12z"/><circle cx="15.8" cy="11.1" r="0.8" fill="#184231"/></svg><span>건어물류</span></h3>
             <div class="menu-grid">
               <button class="menu-item" type="button" data-item="국물용 멸치" onclick="toggleItem(this)"><span>국물용 멸치</span><span class="chk">✓</span></button>
               <button class="menu-item" type="button" data-item="볶음용 멸치" onclick="toggleItem(this)"><span>볶음용 멸치</span><span class="chk">✓</span></button>
@@ -793,7 +792,7 @@
           </div>
 
           <div class="menu-cat">
-            <h3 class="menu-cat-title">🎁 선물세트</h3>
+            <h3 class="menu-cat-title" style="display:flex;align-items:center;gap:6px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7z"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M12 8H8.6a2.3 2.3 0 1 1 0-4.6C11 3.4 12 8 12 8z"/><path d="M12 8h3.4a2.3 2.3 0 1 0 0-4.6C13 3.4 12 8 12 8z"/></svg><span>선물세트</span></h3>
             <div class="menu-grid">
               <button class="menu-item" type="button" data-item="보리굴비 선물세트" onclick="toggleItem(this)"><span>보리굴비</span><span class="chk">✓</span></button>
               <button class="menu-item" type="button" data-item="인기 젓갈 세트" onclick="toggleItem(this)"><span>인기 젓갈</span><span class="chk">✓</span></button>
