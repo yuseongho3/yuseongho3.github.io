@@ -868,9 +868,12 @@
 
   <div class="sticky-bar" id="stickyBar" style="background:#fffdf8;border-top:1px solid #dfd7c4;box-shadow:0 -6px 20px rgba(24,66,49,0.08);">
     <div class="sticky-hint" style="color:#6c7570;font-weight:500;">고르신 상품이 문자에 자동으로 입력됩니다.</div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
       <div class="sticky-items" id="stickyItems" style="color:#1f2622;font-weight:800;margin-bottom:0;text-align:left;flex:1;min-width:0;"></div>
-      <button type="button" onclick="resetItems()" style="flex-shrink:0;white-space:nowrap;background:#f4efe3;color:#5c5548;border:1px solid #d5cebd;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;">모두 지우기</button>
+      <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+        <button type="button" onclick="copyOrderText()" style="white-space:nowrap;background:#fff4d6;color:#5a4300;border:1px solid #e2c97a;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;">복사</button>
+        <button type="button" onclick="resetItems()" style="white-space:nowrap;background:#f4efe3;color:#5c5548;border:1px solid #d5cebd;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;">모두 지우기</button>
+      </div>
     </div>
     <div class="sticky-inner" style="grid-template-columns:1.05fr 2fr;">
       <button class="sticky-call" type="button" onclick="openCallModal()" style="display:flex;align-items:center;justify-content:center;gap:6px;background:#ffffff;color:#1f2622;border:1px solid #d5d0c4;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1f2622" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>전화 주문</span></button>
@@ -1033,11 +1036,10 @@
       document.getElementById('callModal').classList.remove('show');
     }
 
-    function sendOrderSms() {
+    function buildOrderMessage() {
       const memo = (document.getElementById('orderMemo').value || '').trim();
       if (selectedItems.length === 0 && !memo) {
-        showToast('원하시는 품목이나 요청사항을 적어 주세요!');
-        return;
+        return null;
       }
       const lines = [
         '안녕하세요, 대명항 유성호 3호 젓갈!',
@@ -1048,7 +1050,25 @@
         lines.push(`· 선택 품목: ${getFormattedSelectedItems().join(', ')}`);
       }
       if (memo) lines.push(`· 요청 메모: ${memo}`);
-      const body = encodeURIComponent(lines.join('\n'));
+      return lines.join('\n');
+    }
+
+    function copyOrderText() {
+      const msg = buildOrderMessage();
+      if (!msg) {
+        showToast('원하시는 품목이나 요청사항을 적어 주세요!');
+        return;
+      }
+      copyText(msg, '복사됐어요! 카톡에 붙여넣기 하세요');
+    }
+
+    function sendOrderSms() {
+      const msg = buildOrderMessage();
+      if (!msg) {
+        showToast('원하시는 품목이나 요청사항을 적어 주세요!');
+        return;
+      }
+      const body = encodeURIComponent(msg);
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
       const sep = isIOS ? '&' : '?';
       window.location.href = `sms:01066801338${sep}body=${body}`;
