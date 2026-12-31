@@ -357,6 +357,21 @@
       font-weight: 500;
     }
 
+    /* 주문 방법 ①·② 안내: 360px 갤럭시 화면에서도 같은 글자 크기로 한 줄에 들어가게 */
+    .order-step {
+      font-size: clamp(13.5px, 4vw, 15.5px);
+      color: #2c3530;
+      letter-spacing: -0.01em;
+    }
+
+    @media (max-width: 400px) {
+      .body { padding-left: 14px; padding-right: 14px; }
+    }
+
+    @media (min-width: 360px) {
+      .order-step { white-space: nowrap; }
+    }
+
     .menu-cat {
       margin-top: 14px;
     }
@@ -740,10 +755,10 @@
 
         <section class="section" id="menu">
           <h2 class="section-title" style="display:flex;align-items:center;gap:7px;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#184231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4.5h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v.5a1 1 0 0 0 1 1z" fill="#fffdf8"/><line x1="8.5" y1="10" x2="15.5" y2="10"/><line x1="8.5" y1="13.8" x2="15.5" y2="13.8"/><line x1="8.5" y1="17.5" x2="13" y2="17.5"/></svg><span>간편 주문 메뉴판</span></h2>
-          <div class="menu-note" style="background:#f3efe4;border:1px solid #dfd7c4;border-radius:14px;padding:15px 16px;line-height:1.65;">
+          <div class="menu-note" style="background:#f3efe4;border:1px solid #dfd7c4;border-radius:14px;padding:15px 12px;line-height:1.65;">
             <div style="font-size:17.5px;font-weight:800;color:#184231;margin-bottom:6px;">주문 방법</div>
-            <div style="font-size:15.5px;color:#2c3530;">① 원하시는 상품을 눌러 주세요.</div>
-            <div style="font-size:15.5px;color:#2c3530;margin-top:2px;">② 아래 문자 보내기 버튼을 눌러 주세요.</div>
+            <div class="order-step">① 원하시는 상품을 눌러 주세요.</div>
+            <div class="order-step" style="margin-top:2px;">② 아래 문자 보내기 버튼을 눌러 주세요.</div>
             <div style="font-size:15.5px;font-weight:800;color:#184231;margin-top:7px;">여러 상품을 한 번에 고르실 수 있어요.</div>
             <div style="font-size:13.5px;color:#6b6355;margin-top:4px;white-space:nowrap;">가격과 용량은 전화·문자로 안내해 드립니다.</div>
           </div>
